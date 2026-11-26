@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elmasha Omondi - Software Engineer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --yellow: #FFD100;
+            --black: #111111;
+            --white: #FFFFFF;
+            --gray: #f4f4f4;
+            --font-heading: 'Inter', sans-serif;
+            --font-sub: 'Oswald', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* SMOOTH SCROLLING */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-heading);
+            background-color: var(--yellow);
+            color: var(--black);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; filter: grayscale(100%) contrast(1.2); }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sub);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px #333;
+            color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 12px 24px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        /* --- TOP BAR & NAV --- */
+        .top-bar {
+            background-color: var(--black);
+            color: var(--yellow);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 8px 0;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .navbar {
+            background-color: var(--white);
+            border-bottom: 3px solid var(--black);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            background-color: var(--black);
+            color: var(--yellow);
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.8rem;
+            padding: 5px 15px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            font-family: var(--font-sub);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            border-bottom: 2px solid var(--black);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 60px 0;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .hero-info p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 400px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 20px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-top: 1px solid var(--black);
+            border-bottom: 1px solid var(--black);
+            padding: 10px 0;
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            border: 3px solid var(--black);
+        }
+
+        /* Floating Form Box */
+        .floating-form {
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            background-color: var(--white);
+            border: 3px solid var(--black);
+            padding: 20px;
+            width: 280px;
+            box-shadow: 8px 8px 0 var(--black);
+        }
+
+        .floating-form h4 {
+            font-family: var(--font-sub);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .floating-form .input-group {
+            margin-bottom: 10px;
+        }
+
+        .floating-form input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .floating-form button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* --- TICKER BAR --- */
+        .ticker {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+
+        .ticker-content span {
+            margin-right: 40px;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- SECTION STYLES --- */
+        .section-white {
+            background-color: var(--white);
+            border-top: 3px solid var(--black);
+            border-bottom: 3px solid var(--black);
+            padding: 80px 0;
+        }
+
+        /* --- ABOUT / LEGACY --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image img {
+            border: 3px solid var(--black);
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .est-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--yellow);
+            color: var(--black);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            padding: 8px 15px;
+            border: 2px solid var(--black);
+        }
+
+        .about-text-box {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 40px;
+            border: 3px solid var(--black);
+        }
+
+        .about-text-box h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .about-text-box p {
+            font-family: var(--font-sub);
+            color: #ccc;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .about-list {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .about-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 5px;
+        }
+
+        /* --- SERVICES (RATE CARD) --- */
+        .service-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 1fr 50px;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 2px solid var(--black);
+            padding: 25px 0;
+            transition: background 0.3s;
+        }
+
+        .service-row:hover {
+            background-color: var(--yellow);
+        }
+
+        .service-num {
+            font-family: var(--font-sub);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .service-name h4 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .service-name p {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        .service-price {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .service-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--black);
+            border-radius: 50%;
+        }
+
+        /* --- QUOTE SECTION --- */
+        .quote-section {
+            background-color: var(--white);
+            padding: 80px 0;
+            border-bottom: 3px solid var(--black);
+        }
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .quote-box {
+            background-color: var(--gray);
+            border: 3px solid var(--black);
+            padding: 40px;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: "“";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 6rem;
+            color: #ddd;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        .quote-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--black);
+        }
+
+        .quote-side-text {
+            font-family: var(--font-sub);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .quote-side-text p {
+            margin-bottom: 20px;
+        }
+
+        /* --- FINAL CTA --- */
+        .final-cta {
+            background-color: var(--yellow);
+            padding: 80px 0;
+            border-bottom: 3px solid var(--black);
+        }
+
+        .cta-box {
+            background-color: var(--white);
+            border: 3px solid var(--black);
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            box-shadow: 10px 10px 0 var(--black);
+        }
+
+        .cta-box h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        
+        .cta-form .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .cta-form input, .cta-form select, .cta-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--black);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            background: transparent;
+            border-radius: 0;
+        }
+
+        .cta-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Form Status Messages */
+        .form-status {
+            display: none;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            border: 2px solid var(--black);
+        }
+
+        .form-status.success {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #155724;
+        }
+
+        .form-status.error {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #721c24;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 20px 0;
+            font-family: var(--font-sub);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h5 {
+            color: #888;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .footer ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer ul li a:hover {
+            color: var(--yellow);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-socials a {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero-grid, .about-grid, .quote-grid, .cta-box, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .floating-form { position: relative; bottom: 0; left: 0; width: 100%; margin-top: 20px; box-shadow: none; }
+            .nav-links { display: none; } /* Hide nav on mobile for simplicity */
+            .service-row { grid-template-columns: 40px 1fr 40px; }
+            .service-price { grid-column: 2 / 3; margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <!-- <div class="top-bar">
+        <span>Software Engineer</span>
+        <span>Nairobi, Kenya</span>
+    </div> -->
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo-box">EO</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Rate Card</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn btn-outline">Start a Project</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>Custom Systems.<br>Delivered on<br>the Date on<br>the Sign.</h1>
+            
+            <div class="hero-grid">
+                <div class="hero-info">
+                    <p>Elmasha is a Software Engineer building web and mobile applications across logistics, marketplaces, fintech, and blockchain.</p>
+                    <div class="stats-row">
+                        <span>10+ PROJECTS</span>
+                        <span>5 YRS EXP</span>
+                    </div>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 20px;">
+                        <i class="bi bi-check-circle-fill"></i> Full-Stack Development<br>
+                        <i class="bi bi-check-circle-fill"></i> M-Pesa Integrations
+                    </p>
+                    <a href="#contact" class="btn">Hire Me</a>
+                    <a href="#services" class="btn btn-outline">View Rates</a>
+                </div>
+                
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop" alt="Code on screen">
+                    <!-- Floating Form -->
+                    <div class="floating-form">
+                        <h4>Get a Quote</h4>
+                        <form id="quoteForm" action="https://formspree.io/f/xbgobavl" method="POST">
+                            <div class="input-group">
+                                <input type="text" name="name" placeholder="Name" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" name="email" placeholder="Email" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" name="project_type" placeholder="Project Type" required>
+                            </div>
+                            <input type="hidden" name="_subject" value="Quick Quote Request (Hero Form)">
+                            <button type="submit" class="btn">Send Request</button>
+                        </form>
+                        <div id="quoteStatus" class="form-status" style="font-size: 0.75rem; padding: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ticker -->
+    <!-- <div class="ticker">
+        <div class="ticker-content">
+            <span>10+ PROJECTS DELIVERED ✦ M-PESA INTEGRATION EXPERT ✦ FULL-STACK DEVELOPER ✦ BLOCKCHAIN ENTHUSIAST ✦ AI & AUTOMATION ✦</span>
+            <span>10+ PROJECTS DELIVERED ✦ M-PESA INTEGRATION EXPERT ✦ FULL-STACK DEVELOPER ✦ BLOCKCHAIN ENTHUSIAST ✦ AI & AUTOMATION ✦</span>
+        </div>
+    </div> -->
+
+    <!-- About Section -->
+    <section id="about" class="section-white">
+        <div class="container">
+            <div class="section-subtitle">About</div>
+            <h2 class="section-title">A Developer Focused on <span class="text-outline">Solutions</span></h2>
+            
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop" alt="Workspace">
+                    <div class="est-badge">EST. 2018</div>
+                </div>
+                <div class="about-text-box">
+                    <h3>THE FINISHED PRODUCT GOES LIVE ON THE DAY. THAT WE BUILD TO IT.</h3>
+                    <p>I have worked across frontend, backend, mobile development and payment integrations, collaborating with distributed teams across Kenya, Switzerland, UK, South Africa, and Canada.</p>
+                    <ul class="about-list">
+                        <li><span>Languages</span> <span>Java, JS, Python, PHP, Solidity</span></li>
+                        <li><span>Frontend</span> <span>React, Vue.js, Nuxt.js</span></li>
+                        <li><span>Mobile</span> <span>Dart, Flutter</span></li>
+                        <li><span>Backend</span> <span>Node.js, RESTful APIs</span></li>
+                        <li><span>Blockchain</span> <span>Ether.js, Solidity</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Rate Card Section -->
+    <section id="services" class="section-white" style="border-top: none;">
+        <div class="container">
+            <div class="section-subtitle">Services</div>
+            <h2 class="section-title">Six Things We Build, <span class="text-outline">Priced Before We Start</span></h2>
+            <p style="font-family: var(--font-mono); font-size: 0.9rem; margin-bottom: 40px; max-width: 600px;">
+                Every quote comes with a written estimate. The exact figure is fixed before the first line of code.
+            </p>
+
+            <div class="service-list">
+                <!-- Service 1 -->
+                <div class="service-row">
+                    <div class="service-num">01</div>
+                    <div class="service-name">
+                        <h4>Web Applications</h4>
+                        <p>Custom systems, dashboards, and web platforms</p>
+                    </div>
+                    <div class="service-price">KSh 150,000 – 400,000+</div>
+                    <div class="service-icon"><i class="bi bi-arrow-up-right"></i></div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-row">
+                    <div class="service-num">02</div>
+                    <div class="service-name">
+                        <h4>Mobile Applications</h4>
+                        <p>Standard and advanced mobile apps for iOS & Android</p>
+                    </div>
+                    <div class="service-price">KSh 80,000 – 400,000</div>
+                    <div class="service-icon"><i class="bi bi-arrow-up-right"></i></div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-row">
+                    <div class="service-num">03</div>
+                    <div class="service-name">
+                        <h4>Backend & API</h4>
+                        <p>Standard API development and advanced systems</p>
+                    </div>
+                    <div class="service-price">KSh 50,000 – 300,000</div>
+                    <div class="service-icon"><i class="bi bi-arrow-up-right"></i></div>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-row">
+                    <div class="service-num">04</div>
+                    <div class="service-name">
+                        <h4>Payment Systems</h4>
+                        <p>M-Pesa integrations and full payment gateways</p>
+                    </div>
+                    <div class="service-price">KSh 15,000 – 100,000</div>
+                    <div class="service-icon"><i class="bi bi-arrow-up-right"></i></div>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-row">
+                    <div class="service-num">05</div>
+                    <div class="service-name">
+                        <h4>AI & Automation</h4>
+                        <p>Intelligent assistants and automated systems</p>
+                    </div>
+                    <div class="service-price">KSh 80,000 – 500,000</div>
+                    <div class="service-icon"><i class="bi bi-arrow-up-right"></i></div>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-row">
+                    <div class="service-num">06</div>
+                    <div class="service-name">
+                        <h4>Maintenance</h4>
+                        <p>Monthly maintenance and consultancy retainers</p>
+                    </div>
+                    <div class="service-price">KSh 10,000 – 120,000</div>
+                    <div class="service-icon"><i class="bi bi-arrow-up-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="section-subtitle">Testimonials</div>
+            <h2 class="section-title">Clients Who Would <span class="text-outline">Sign Again</span></h2>
+            
+            <div class="quote-grid">
+                <div class="quote-box">
+                    <div class="quote-text">
+                        THEY TRUSTED ME WITH THEIR M-PESA INTEGRATION. I DELIVERED A SYSTEM THAT WORKS FLAWLESSLY WITH ZERO DOWNTIME.
+                    </div>
+                    <div class="quote-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Client">
+                        <div>
+                            <strong>CLIENT NAME</strong><br>
+                            CEO, COMPANY
+                        </div>
+                    </div>
+                </div>
+                <div class="quote-side-text">
+                    <p>Elmasha delivered our web app on time and it works perfectly. Great communication and technical skills.</p>
+                    <p>The professionalism and clean code exceeded our expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA / Contact Form -->
+    <section id="contact" class="final-cta">
+        <div class="container">
+            <div class="cta-box">
+                <div>
+                    <h2>SEND US THE<br>DRAWINGS.</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.9rem; margin-bottom: 20px;">
+                        If you have a project in mind, a technical problem, or just want to chat about code, I respond to every inquiry within one business day.
+                    </p>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="https://wa.me/254746291229" class="btn" target="_blank">Call Me</a>
+                        <a href="mailto:elmashavitran@gmail.com" class="btn btn-outline">Email Me</a>
+                    </div>
+                </div>
+                <div class="cta-form">
+                    <!-- Formspree Integration -->
+                    <form id="contactForm" action="https://formspree.io/f/xbgobavl" method="POST">
+                        <div class="input-group">
+                            <select name="project_type" required>
+                                <option value="">Project Type</option>
+                                <option value="Web App">Web App</option>
+                                <option value="Mobile App">Mobile App</option>
+                                <option value="Payment System">Payment System</option>
+                                <option value="AI/Automation">AI/Automation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" name="budget" placeholder="Budget Range (Optional)">
+                        </div>
+                        <div class="input-group">
+                            <textarea name="message" placeholder="Project Details / Message" required></textarea>
+                        </div>
+                        
+                        <!-- Hidden field to identify the form source -->
+                        <input type="hidden" name="_subject" value="New Project Inquiry from Elmasha.com">
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Submit Inquiry</button>
+                        
+                        <!-- Status Messages -->
+                        <div id="formStatus" class="form-status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-box" style="background: var(--yellow); color: var(--black); display: inline-block; margin-bottom: 20px;">EO</div>
+                    <p style="color: #888; font-size: 0.8rem; max-width: 300px;">
+                        Software Engineer building custom systems, mobile apps, and payment integrations.
+                    </p>
+                </div>
+                <div>
+                    <h5>Contact</h5>
+                    <ul>
+                        <li>Nairobi, Kenya</li>
+                        <li>0746291229</li>
+                        <li>elmashavitran@gmail.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Links</h5>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Rate Card</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Social</h5>
+                    <ul>
+                        <li><a href="https://github.com/elmasha" target="_blank">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/elmasha-omondi-5bb388162" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://x.com/elmasha" target="_blank">X (Twitter)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2024 Elmasha Omondi. All Rights Reserved.</div>
+                <div class="footer-socials">
+                    <a href="https://github.com/elmasha" target="_blank"><i class="bi bi-github"></i></a>
+                    <a href="https://linkedin.com/in/elmasha-omondi-5bb388162" target="_blank"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://x.com/elmasha" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript to handle BOTH Formspree submissions -->
+    <script>
+        // --- 1. Handle the Hero "Get a Quote" Form ---
+        const quoteForm = document.getElementById('quoteForm');
+        const quoteStatus = document.getElementById('quoteStatus');
+
+        quoteForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            quoteStatus.className = 'form-status';
+            quoteStatus.textContent = 'Sending...';
+            quoteStatus.style.display = 'block';
+
+            const formData = new FormData(quoteForm);
+
+            try {
+                const response = await fetch(quoteForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    quoteForm.reset();
+                    quoteStatus.className = 'form-status success';
+                    quoteStatus.textContent = 'Sent! We will be in touch.';
+                } else {
+                    quoteStatus.className = 'form-status error';
+                    quoteStatus.textContent = 'Error. Try again.';
+                }
+            } catch (error) {
+                quoteStatus.className = 'form-status error';
+                quoteStatus.textContent = 'Error. Try again.';
+            }
+        });
+
+        // --- 2. Handle the Bottom Main Contact Form ---
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+            
+            formStatus.className = 'form-status';
+            formStatus.textContent = 'Sending...';
+            formStatus.style.display = 'block';
+
+            const formData = new FormData(contactForm);
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    contactForm.reset();
+                    formStatus.className = 'form-status success';
+                    formStatus.textContent = 'Message sent successfully! I will get back to you soon.';
+                } else {
+                    const data = await response.json();
+                    if (Object.hasOwn(data, 'errors')) {
+                        formStatus.className = 'form-status error';
+                        formStatus.textContent = data["errors"].map(error => error["message"]).join(", ");
+                    } else {
+                        formStatus.className = 'form-status error';
+                        formStatus.textContent = 'Oops! There was a problem submitting your form.';
+                    }
+                }
+            } catch (error) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = 'Oops! There was a problem submitting your form.';
+            }
+        });
+    </script>
+
+</body>
+</html>
